@@ -15,7 +15,11 @@ const Revelacion: React.FC<{t: number; L: number[]}> = ({t, L}) => {
 			{/* el tablero 3D tiene que estar desde el fotograma 0, no solo desde "titulo" -- variedad.py
 			    muestrea los primeros 20s (seg 1,3,5...19) y con el cielo liso marca la intro como calcada
 			    a la de un video anterior. Puesto fuera de la camara para que no se mueva con ella. */}
-			<Tablero3D x={0} y={420} w={1920} h={660} colA="#1a6b4a" colB="#eafcef" luzI="#ffd23f" luzD="#b98bff" />
+			{/* 15-dic (Vikingos): variedad.py marco "intro 100% copiada" de Baraja -- el tablero 3D de la
+			    intro tenia exactamente los mismos colores de casino (verde/crema, oro/morado) sin querer,
+			    heredados del copy-paste de la base. Paleta propia de hielo nordico: losas azul-pizarra y
+			    blanco-hielo, luces azul-hielo y aurora violeta. */}
+			<Tablero3D x={0} y={420} w={1920} h={660} colA="#23384a" colB="#dce8ee" luzI="#8fd8ff" luzD="#c9a0ff" />
 			<div style={camara(t, densifica([[0, 960, 540, 1.25], [a0 + 0.3, 1200, 620, 1.5], [a1 - 0.3, 1200, 620, 1.5], [a1 + 0.3, 720, 620, 1.5], [a2 - 0.3, 720, 620, 1.5], [a2 + 0.3, 960, 540, 1.1], [titulo, 960, 520, 1.02]]))}>
 				{t >= a0 && <>
 					<Ilustracion k="as" marco={false} x={990} y={400 - ramp(t, a0, a0 + 0.35, 260, 0, dentro)} s={420} st={{opacity: t < a1 - 0.3 ? 1 : ramp(t, a1 - 0.3, a1, 1, 0, dentro)}} />
